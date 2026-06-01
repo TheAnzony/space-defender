@@ -1,6 +1,6 @@
 /**
  * Clase conductora que simula el bucle de juego y las entradas del usuario por consola.
- * Demuestra las funcionalidades minimas del motor Space Defender.
+ * Demuestra las funcionalidades minimas y avanzadas del motor Space Defender.
  */
 public class Main {
 
@@ -16,7 +16,6 @@ public class Main {
         Jugador jugador = new Jugador("Nave-Alpha", 5, 9);
         motor.iniciarPartida(jugador);
 
-        // Generar enemigos iniciales
         Enemigo enemigo1 = new Enemigo("Enemigo-01", 2, 0);
         Enemigo enemigo2 = new Enemigo("Enemigo-02", 6, 0);
         motor.agregarEntidad(enemigo1);
@@ -35,23 +34,39 @@ public class Main {
         // --- 4. Pausar y reanudar ---
         System.out.println("\n--- [4] PAUSA Y REANUDACION ---");
         motor.pausar();
-        motor.actualizar(); // debe ignorarse en pausa
+        motor.actualizar();
         motor.reanudar();
 
-        // --- 5. Otro tick y eliminar entidad ---
-        System.out.println("\n--- [5] SEGUNDO TICK Y ELIMINACION DE ENTIDAD ---");
+        // --- 5. Segundo tick ---
+        System.out.println("\n--- [5] SEGUNDO TICK ---");
         motor.actualizar();
-        motor.eliminarEntidad(enemigo2);
 
-        // --- 6. Simular danio al jugador ---
-        System.out.println("\n--- [6] SIMULACION DE DANIO ---");
+        // --- 6. Deteccion de colisiones (funcionalidad avanzada #1) ---
+        System.out.println("\n--- [6] DETECCION DE COLISIONES ---");
+        Enemigo enemigoColision = new Enemigo("Enemigo-03", 4, 8);
+        motor.agregarEntidad(enemigoColision);
+        motor.procesarColisiones();
+
+        // --- 7. Quick Save (funcionalidad avanzada #2) ---
+        System.out.println("\n--- [7] QUICK SAVE ---");
+        String guardado = motor.getSistemaPuntuacion().guardarEstado(
+                jugador.getNombre(), jugador.getX(), jugador.getY());
+
+        // Simular carga del estado guardado
+        System.out.println("\n--- [8] QUICK LOAD ---");
+        SistemaPuntuacion sistemaRecuperado = new SistemaPuntuacion();
+        sistemaRecuperado.cargarEstado(guardado);
+
+        // --- 9. Simular danio y game over ---
+        System.out.println("\n--- [9] SIMULACION DE DANIO ---");
         motor.simularDanioJugador(10);
 
-        System.out.println("\n--- [7] ESTADISTICAS FINALES ---");
+        // --- 10. Estadisticas finales ---
+        System.out.println("\n--- [10] ESTADISTICAS FINALES ---");
         motor.getSistemaPuntuacion().mostrarEstadisticas();
 
         System.out.println("\n========================================");
-        System.out.println("    Fin de la simulacion basica         ");
+        System.out.println("    Fin de la simulacion completa       ");
         System.out.println("========================================");
     }
 }
