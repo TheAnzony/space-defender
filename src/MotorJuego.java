@@ -101,6 +101,47 @@ public class MotorJuego {
         }
     }
 
+    // --- Deteccion de colisiones (AABB) ---
+
+    /**
+     * Comprueba si dos entidades se solapan usando Axis-Aligned Bounding Box.
+     * Desencadena consecuencias segun el tipo de colision detectada.
+     */
+    public boolean detectarColision(EntidadVideojuego a, EntidadVideojuego b) {
+        boolean colision = a.getX() < b.getX() + b.getW()
+                && a.getX() + a.getW() > b.getX()
+                && a.getY() < b.getY() + b.getH()
+                && a.getY() + a.getH() > b.getY();
+
+        if (colision) {
+            System.out.println("[COLISION] " + a.getNombre() + " colisiona con " + b.getNombre());
+        }
+        return colision;
+    }
+
+    /**
+     * Revisa todas las colisiones entre el jugador y los enemigos en la escena.
+     * Si hay colision: el jugador pierde vida y el enemigo es eliminado.
+     */
+    public void procesarColisiones() {
+        if (estado != EstadoJuego.JUGANDO || jugador == null) return;
+
+        List<EntidadVideojuego> aEliminar = new ArrayList<>();
+        for (EntidadVideojuego entidad : new ArrayList<>(entidades)) {
+            if (entidad instanceof Enemigo && detectarColision(jugador, entidad)) {
+                jugador.recibirDanio(((Enemigo) entidad).getPuntosRecompensa());
+                sistemaPuntuacion.perderVida();
+                aEliminar.add(entidad);
+                System.out.println("[COLISION] Enemigo eliminado. Jugador pierde vida. vida=" + jugador.getVida());
+            }
+        }
+        entidades.removeAll(aEliminar);
+
+        if (!jugador.estaVivo() || sistemaPuntuacion.sinVidas()) {
+            forzarGameOver();
+        }
+    }
+
     // Getters
     public EstadoJuego getEstado() { return estado; }
     public SistemaPuntuacion getSistemaPuntuacion() { return sistemaPuntuacion; }
