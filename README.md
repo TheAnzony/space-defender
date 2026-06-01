@@ -114,6 +114,11 @@ Con este prompt el alumno identificó que el README incluía el código PlantUML
 
 Con el primer prompt la IA interpretó "javadoc" como la generación completa del HTML con `javadoc.exe`, creando la carpeta `docs/javadoc/`. El alumno aclaró que solo quería los comentarios `/** */` en el código fuente. La IA eliminó la carpeta generada y mantuvo únicamente los comentarios Javadoc en las seis clases Java.
 
+**Prompt 5 — Decisión de diseño sobre atributo sin usar:**
+> *"He visto que ese atributo no se usa, pero creo que si alguien algún día quiere continuar el proyecto le va a ser necesario. Considero que el motor está a medio hacer en cuanto a funcionalidad pero para el examen está correcto ya que nos enfocamos más en hacer los diagramas y uso correcto de git."*
+
+El alumno identificó que `DANIO_DISPARO` en `Jugador.java` estaba declarado pero sin uso activo, y tomó la decisión consciente de conservarlo como punto de extensión para futuras funcionalidades (sistema de disparo). Esta decisión refleja criterio de diseño propio: la IA propuso eliminarlo por limpieza, pero el alumno priorizó la utilidad futura del motor sobre la pureza del código mínimo.
+
 ### Control de Errores de la IA
 
 **Error detectado:** En el primer intento de commit, la IA utilizó mensajes completamente en inglés (`"chore: initial repository setup with .gitignore for Java project"`), ignorando la preferencia del alumno por el español.
