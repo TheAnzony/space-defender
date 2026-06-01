@@ -102,6 +102,11 @@ La IA tomó el rol de **cabecilla del proyecto**: propuso la temática, diseñó
 
 Con estos dos intercambios la IA ajustó su estrategia: mantuvo los prefijos estándar de Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`) pero redactó todas las descripciones en español.
 
+**Prompt 3 — Corrección de los diagramas en el README:**
+> *"Puedes mergear documentacion pero faltaria un ultimo paso. Dentro del readme los diagramas deben aparecer como una imagen. Ahora desde PlantUML genero la imagen del diagrama que has generado y te lo ubico en la carpeta que tu me digas y necesito que la imagen del diagrama se vea en el readme. Puedes hacer un link hacia diagramas.md que al hacerle click te lleve al código de PlantUML"*
+
+Con este prompt el alumno identificó que el README incluía el código PlantUML en texto plano en lugar de una imagen renderizada. La IA creó la carpeta `docs/images/`, actualizó las secciones 3 y 4 del README para referenciar imágenes con sintaxis Markdown (`![alt](ruta)`) y añadió enlaces al archivo fuente `docs/diagramas.md`.
+
 ### Control de Errores de la IA
 
 **Error detectado:** En el primer intento de commit, la IA utilizó mensajes completamente en inglés (`"chore: initial repository setup with .gitignore for Java project"`), ignorando la preferencia del alumno por el español.
