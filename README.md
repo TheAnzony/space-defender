@@ -107,6 +107,13 @@ Con estos dos intercambios la IA ajustó su estrategia: mantuvo los prefijos est
 
 Con este prompt el alumno identificó que el README incluía el código PlantUML en texto plano en lugar de una imagen renderizada. La IA creó la carpeta `docs/images/`, actualizó las secciones 3 y 4 del README para referenciar imágenes con sintaxis Markdown (`![alt](ruta)`) y añadió enlaces al archivo fuente `docs/diagramas.md`.
 
+**Prompt 4 — Generación de Javadoc:**
+> *"He visto que no hace falta refactorizar ya que el código es bastante sencillo e intuitivo pero lo que sí que me falta es una generación de javadoc. Hazme el javadoc y después de esto actualiza el readme para que también se vea este prompt y quede registrado"*
+
+> *(Corrección posterior):* *"Perdón si no usé un término correcto. Solo necesitaba generar los comentarios en formato Javadoc pero no necesitaba que me generases el javadoc util que genera el html. Puedes eliminar esto último y solo dejar los comentarios"*
+
+Con el primer prompt la IA interpretó "javadoc" como la generación completa del HTML con `javadoc.exe`, creando la carpeta `docs/javadoc/`. El alumno aclaró que solo quería los comentarios `/** */` en el código fuente. La IA eliminó la carpeta generada y mantuvo únicamente los comentarios Javadoc en las seis clases Java.
+
 ### Control de Errores de la IA
 
 **Error detectado:** En el primer intento de commit, la IA utilizó mensajes completamente en inglés (`"chore: initial repository setup with .gitignore for Java project"`), ignorando la preferencia del alumno por el español.
