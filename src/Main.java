@@ -1,9 +1,23 @@
 /**
- * Clase conductora que simula el bucle de juego y las entradas del usuario por consola.
- * Demuestra las funcionalidades minimas y avanzadas del motor Space Defender.
+ * Clase conductora de Space Defender.
+ *
+ * <p>Simula por consola el flujo completo del motor de juego:
+ * inicio de partida, movimiento del jugador, ticks del bucle,
+ * pausa/reanudación, detección de colisiones y guardado rápido.</p>
+ *
+ * <p>No requiere interfaz gráfica; toda la salida se produce mediante
+ * llamadas a {@link System#out}.</p>
+ *
+ * @author Space Defender Team
+ * @version 1.0
  */
 public class Main {
 
+    /**
+     * Punto de entrada de la aplicación. Ejecuta la simulación completa.
+     *
+     * @param args argumentos de línea de comandos (no utilizados)
+     */
     public static void main(String[] args) {
         System.out.println("========================================");
         System.out.println("    SPACE DEFENDER - Motor de Juego     ");
@@ -52,12 +66,12 @@ public class Main {
         String guardado = motor.getSistemaPuntuacion().guardarEstado(
                 jugador.getNombre(), jugador.getX(), jugador.getY());
 
-        // Simular carga del estado guardado
+        // --- 8. Quick Load ---
         System.out.println("\n--- [8] QUICK LOAD ---");
         SistemaPuntuacion sistemaRecuperado = new SistemaPuntuacion();
         sistemaRecuperado.cargarEstado(guardado);
 
-        // --- 9. Simular danio y game over ---
+        // --- 9. Simular danio ---
         System.out.println("\n--- [9] SIMULACION DE DANIO ---");
         motor.simularDanioJugador(10);
 
